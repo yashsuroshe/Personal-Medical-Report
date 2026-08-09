@@ -2,7 +2,6 @@
 
 <div align="center">
   <h3>An intelligent, offline-first personal health record companion with AI OCR and Chat.</h3>
-  <p>Built for the Hackathon</p>
 </div>
 
 ---
@@ -85,5 +84,5 @@ Want to see the charts and dashboards instantly populated?
 ---
 
 <div align="center">
-  <i>Developed with ❤️ for the Hackathon</i>
+  <i>Developed</i>
 </div>
