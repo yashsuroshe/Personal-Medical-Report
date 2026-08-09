@@ -1,0 +1,17 @@
+{
+    "name": "MedVault AI",
+    "short_name": "MedVault",
+    "description": "AI-Powered Personal Medical Report & Health Assistant",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#1A56DB",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "192x192 512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

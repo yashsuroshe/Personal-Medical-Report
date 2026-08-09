@@ -1,0 +1,238 @@
+/* ============================================================
+   Report Detail & PDF Export Styles
+   ============================================================ */
+
+.report-detail-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+}
+
+.action-group {
+    display: flex;
+    gap: var(--space-3);
+}
+
+/* --- Document Container --- */
+.report-document {
+    background: white;
+    /* Always white for PDF/Print */
+    color: #111827;
+    /* Force dark text even in dark mode for PDF */
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+    /* Fallback */
+}
+
+/* Revert dark mode effects on the document itself to ensure PDF fidelity */
+[data-theme="dark"] .report-document {
+    background: white;
+    color: #111827;
+}
+
+/* --- Document Header --- */
+.doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.doc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.doc-brand h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a56db;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.doc-meta {
+    text-align: right;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.doc-meta p {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+.doc-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #111827;
+    margin-bottom: 30px;
+}
+
+/* --- Sections --- */
+.doc-section {
+    margin-bottom: 32px;
+}
+
+.doc-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+}
+
+/* --- Document Grid --- */
+.doc-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.doc-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.doc-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.doc-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.doc-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.doc-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.doc-subtext {
+    display: block;
+    font-size: 12px;
+    color: #4b5563;
+    margin-top: 2px;
+}
+
+/* --- Vitals Box --- */
+.vital-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* --- AI Summary --- */
+.doc-ai-summary {
+    background: #f0fdfa;
+    border-left: 4px solid #0d9488;
+    padding: 16px;
+    border-radius: 4px;
+}
+
+.doc-ai-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.doc-ai-header h4 {
+    margin: 0;
+    color: #0f766e;
+    font-size: 15px;
+}
+
+.health-score-badge {
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.doc-ai-summary p {
+    font-size: 14px;
+    color: #111827;
+    line-height: 1.6;
+}
+
+/* --- Table --- */
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.doc-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.doc-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #111827;
+}
+
+/* --- Footer --- */
+.doc-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* --- Print Styles --- */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .report-document,
+    .report-document * {
+        visibility: visible;
+    }
+
+    .report-document {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}

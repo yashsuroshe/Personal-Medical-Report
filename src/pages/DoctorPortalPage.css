@@ -1,0 +1,460 @@
+/* =====================================================
+   Doctor Portal Page Styles
+   ===================================================== */
+
+/* Layout: sidebar + review panel */
+.dp-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--space-5);
+    align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+    .dp-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Empty State ────────────────────────── */
+.dp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-10);
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.dp-empty-icon {
+    color: var(--primary-300);
+}
+
+/* ── Sidebar ────────────────────────────── */
+.dp-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+/* Filter tabs */
+.dp-filter-tabs {
+    display: flex;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-1);
+    gap: 2px;
+}
+
+.dp-filter-tab {
+    flex: 1;
+    padding: var(--space-2) var(--space-2);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+    background: transparent;
+    transition: all var(--transition-fast);
+    text-transform: capitalize;
+}
+
+.dp-filter-tab.active {
+    background: var(--bg-card);
+    color: var(--primary-500);
+    box-shadow: var(--shadow-sm);
+    font-weight: var(--font-semibold);
+}
+
+/* Patient list */
+.dp-patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.dp-no-results {
+    color: var(--text-tertiary);
+    font-size: var(--text-sm);
+    text-align: center;
+    padding: var(--space-4);
+}
+
+/* Patient card */
+.dp-patient-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.dp-patient-card:hover {
+    border-color: var(--primary-300);
+    transform: translateX(2px);
+}
+
+.dp-patient-card.active {
+    border-color: var(--primary-500);
+    background: linear-gradient(135deg, rgba(26, 86, 219, 0.06) 0%, var(--bg-card) 100%);
+    box-shadow: 0 0 0 2px var(--primary-200);
+}
+
+.dp-patient-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+    color: white;
+    font-weight: var(--font-bold);
+    font-size: var(--text-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+}
+
+.dp-patient-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dp-patient-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dp-patient-meta {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.dp-patient-date {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin-top: 2px;
+}
+
+/* Status dot */
+.dp-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dp-status-pending {
+    background: var(--warning-400);
+}
+
+.dp-status-approved {
+    background: var(--success-400);
+}
+
+.dp-status-flagged {
+    background: var(--danger-500);
+}
+
+/* ── Review Panel ──────────────────────── */
+.dp-review-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Header card */
+.dp-review-header {
+    padding: var(--space-5);
+}
+
+.dp-review-patient {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.dp-review-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-2xl);
+    background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+    color: white;
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dp-review-name {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.dp-review-meta {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.dp-review-score-col {
+    margin-left: auto;
+    text-align: center;
+}
+
+.dp-health-badge {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-extrabold);
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.dp-health-badge small {
+    font-size: var(--text-sm);
+    opacity: 0.7;
+}
+
+.dp-health-badge.badge-success {
+    color: var(--success-500);
+}
+
+.dp-health-badge.badge-warning {
+    color: var(--warning-500);
+}
+
+.dp-health-badge.badge-danger {
+    color: var(--danger-500);
+}
+
+.dp-score-label {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    margin-top: 4px;
+}
+
+/* Action row */
+.dp-action-row {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+/* Buttons: success / danger / outline */
+.btn-success {
+    background: var(--success-500);
+    color: white;
+    border-color: var(--success-500);
+}
+
+.btn-success:hover {
+    background: var(--success-600);
+    border-color: var(--success-600);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
+}
+
+.btn-outline:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.btn-sm {
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-3);
+}
+
+/* ── Vitals card ───────────────────────── */
+.dp-vitals-card {
+    padding: var(--space-5);
+}
+
+.dp-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+}
+
+.dp-vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: var(--space-3);
+}
+
+.dp-vital-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+}
+
+.dp-vital-icon {
+    font-size: var(--text-lg);
+    color: var(--primary-500);
+    display: flex;
+}
+
+.dp-vital-label {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+.dp-vital-value {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+}
+
+/* ── Notes summary ────────────────────── */
+.dp-notes-summary {
+    padding: var(--space-5);
+}
+
+.dp-notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+@media (max-width: 700px) {
+    .dp-notes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dp-note-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--space-3);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--primary-300);
+}
+
+.dp-note-label {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dp-note-value {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    line-height: var(--leading-relaxed);
+}
+
+/* ── Annotations ──────────────────────── */
+.dp-annotation-box {
+    padding: var(--space-5);
+}
+
+.dp-annotation-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.dp-no-annotations {
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+    font-style: italic;
+    padding: var(--space-3);
+    text-align: center;
+}
+
+.dp-annotation-entry {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    border-left: 3px solid var(--secondary-400);
+}
+
+.dp-annotation-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+}
+
+.dp-annotation-author {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    color: var(--secondary-500);
+}
+
+.dp-annotation-time {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+}
+
+.dp-annotation-text {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    line-height: var(--leading-relaxed);
+    white-space: pre-wrap;
+}
+
+/* Input row */
+.dp-annotation-input-row {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-end;
+}
+
+.dp-annotation-textarea {
+    flex: 1;
+    resize: vertical;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    padding: var(--space-3);
+    font-family: inherit;
+    transition: border-color var(--transition-fast);
+    outline: none;
+}
+
+.dp-annotation-textarea:focus {
+    border-color: var(--primary-400);
+    background: var(--background);
+}
+
+.dp-send-btn {
+    height: 40px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}

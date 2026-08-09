@@ -1,0 +1,114 @@
+/* ============================================================
+   Toast Notification Styles
+   ============================================================ */
+
+.toast-container {
+    position: fixed;
+    top: calc(var(--header-height) + var(--space-4));
+    right: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    z-index: var(--z-toast);
+    max-width: 400px;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-xl);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-xl);
+    animation: slideInRight 0.35s var(--transition-spring);
+    backdrop-filter: blur(12px);
+    min-width: 300px;
+}
+
+.toast-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    flex-shrink: 0;
+}
+
+.toast--success .toast-icon {
+    background: var(--success-100);
+    color: var(--success-600);
+}
+
+.toast--error .toast-icon {
+    background: var(--danger-100);
+    color: var(--danger-600);
+}
+
+.toast--warning .toast-icon {
+    background: var(--warning-100);
+    color: var(--warning-600);
+}
+
+.toast--info .toast-icon {
+    background: var(--primary-100);
+    color: var(--primary-600);
+}
+
+[data-theme="dark"] .toast--success .toast-icon {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success-400);
+}
+
+[data-theme="dark"] .toast--error .toast-icon {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger-400);
+}
+
+[data-theme="dark"] .toast--warning .toast-icon {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-400);
+}
+
+[data-theme="dark"] .toast--info .toast-icon {
+    background: rgba(26, 86, 219, 0.15);
+    color: var(--primary-400);
+}
+
+.toast-message {
+    flex: 1;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+    line-height: var(--leading-snug);
+}
+
+.toast-close {
+    color: var(--text-tertiary);
+    font-size: 1.2rem;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    line-height: 1;
+}
+
+.toast-close:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+    .toast-container {
+        left: var(--space-4);
+        right: var(--space-4);
+        max-width: none;
+    }
+
+    .toast {
+        min-width: 0;
+    }
+}
